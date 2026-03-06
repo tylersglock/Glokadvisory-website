@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOK Advisory | Behavioral Health Strategy & AI-Driven Operations</title>
+  <meta name="description" content="GLOK Advisory helps behavioral health operators, nonprofits, and investors scale smarter through C-suite operational expertise and AI-driven optimization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-slate: #2F4550;
+      --steel-blue: #586F7C;
+      --copper: #B8860B;
+      --copper-light: #D4A017;
+      --off-white: #F5F3EF;
+      --white: #FFFFFF;
+      --light-gray: #E8E4DE;
+      --text-dark: #1A2730;
+      --text-mid: #3D5260;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 72px;
+      background: #2F4550;
+      border-bottom: 1px solid rgba(184,134,11,0.25);
+      transition: height 0.3s ease;
+    }
+    nav.scrolled { height: 60px; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      text-decoration: none;
+    }
+    .nav-logo svg {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+      height: 100%;
+    }
+    .nav-links li {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--copper-light); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--copper);
+      color: var(--copper-light);
+      padding: 9px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--copper);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--deep-slate);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+
+    .hero-bg-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(90deg, var(--copper) 1px, transparent 1px),
+        linear-gradient(180deg, var(--copper) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: -200px;
+      right: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(184,134,11,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--copper-light);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 4.5vw, 62px);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--copper);
+      color: var(--white);
+      padding: 15px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--copper-light); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      padding: 15px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 28px 32px;
+      position: relative;
+      animation: fadeSlideIn 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero-stat-card:nth-child(1) { animation-delay: 0.2s; }
+    .hero-stat-card:nth-child(2) { animation-delay: 0.35s; }
+    .hero-stat-card:nth-child(3) { animation-delay: 0.5s; }
+    .hero-stat-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--copper);
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ── MARQUEE BAR ── */
+    .marquee-bar {
+      background: var(--copper);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 0 40px;
+    }
+    .marquee-dot {
+      color: rgba(255,255,255,0.5);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 60px; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 3.5vw, 48px);
+      line-height: 1.15;
+      color: var(--deep-slate);
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--steel-blue);
+      font-weight: 300;
+      max-width: 580px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    .about-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .credential-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .credential-item:first-child { border-top: 1px solid var(--light-gray); }
+
+    .cred-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--copper);
+      line-height: 1;
+      min-width: 60px;
+    }
+
+    .cred-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--deep-slate);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+    .cred-text span {
+      font-size: 13px;
+      color: var(--steel-blue);
+      line-height: 1.5;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--off-white); }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 40px 36px;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: default;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(47,69,80,0.12); }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--copper);
+      margin-bottom: 20px;
+    }
+
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--deep-slate);
+      margin-bottom: 12px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--steel-blue);
+    }
+
+    /* ── WHO WE SERVE ── */
+    #audiences { background: var(--deep-slate); }
+    #audiences .section-title { color: var(--white); }
+    #audiences .section-sub { color: rgba(255,255,255,0.55); }
+    #audiences .section-label { color: var(--copper-light); }
+    #audiences .section-label::before { background: var(--copper); }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .audience-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 40px 36px;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .audience-card:hover { border-color: var(--copper); }
+
+    .audience-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 16px;
+    }
+
+    .audience-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .audience-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .audience-list {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audience-list li {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      padding-left: 16px;
+      position: relative;
+    }
+    .audience-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--copper);
+      font-size: 11px;
+    }
+
+    /* ── VERTICAL SECTIONS ── */
+    #behavioral-health { background: var(--off-white); }
+
+    .vertical-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .vertical-left {
+      position: sticky;
+      top: 100px;
+    }
+
+    .vertical-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .vertical-card {
+      background: var(--white);
+      padding: 32px 36px;
+      border-left: 3px solid var(--copper);
+    }
+
+    .dark-card {
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--copper);
+    }
+
+    .vertical-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--steel-blue);
+      margin-bottom: 16px;
+    }
+
+    .audience-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audience-list li {
+      font-size: 14px;
+      color: var(--text-mid);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .audience-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--copper);
+      font-size: 11px;
+      top: 2px;
+    }
+    .audience-list li {
+      font-size: 14px;
+      color: var(--text-mid);
+    }
+    /* dark bg list items */
+    #public-sector .audience-list li { color: rgba(255,255,255,0.65); }
+
+    @media (max-width: 900px) {
+      .vertical-grid { grid-template-columns: 1fr; gap: 40px; }
+      .vertical-left { position: static; }
+    }
+
+    /* ── AI ANALYTICS ── */
+    #ai-analytics {
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .ai-visual {
+      background: var(--deep-slate);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-visual-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+
+    .ai-chat-bubble {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 2px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+    .ai-chat-bubble.user {
+      background: rgba(184,134,11,0.15);
+      border-color: rgba(184,134,11,0.3);
+      color: rgba(255,255,255,0.85);
+    }
+    .ai-chat-bubble .label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--copper);
+    }
+
+    .ai-features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .ai-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .ai-feature-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(47,69,80,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .ai-feature-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--deep-slate);
+      margin-bottom: 4px;
+    }
+    .ai-feature-text span {
+      font-size: 13px;
+      color: var(--steel-blue);
+      line-height: 1.6;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--off-white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 60px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-item-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+
+    .contact-item-value {
+      font-size: 17px;
+      color: var(--deep-slate);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a.contact-item-value:hover { color: var(--copper); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel-blue);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--copper);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      padding: 40px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo img { height: 28px; }
+
+    .footer-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--copper-light); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      nav.scrolled { padding: 12px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      #hero { padding: 100px 24px 60px; }
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { display: none; }
+      .about-grid,
+      .services-header,
+      .ai-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+      .audience-grid { grid-template-columns: 1fr; gap: 16px; }
+      footer { padding: 30px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" role="img" aria-label="GLOK Advisory">
+      <!-- GLOK in white -->
+      <text x="0" y="34"
+        font-family="'DM Sans', sans-serif"
+        font-weight="700"
+        font-size="38"
+        fill="#FFFFFF"
+        letter-spacing="-1">GLOK</text>
+      <!-- ADVISORY in copper -->
+      <text x="4" y="44"
+        font-family="'DM Sans', sans-serif"
+        font-weight="500"
+        font-size="10"
+        fill="#B8860B"
+        letter-spacing="5">ADVISORY</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#behavioral-health">Behavioral Health</a></li>
+    <li><a href="#public-sector">Public Sector & Nonprofits</a></li>
+    <li><a href="#capital-growth">Capital & Growth</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Strategy & Analytics</div>
+      <h1 class="hero-headline">
+        Operational expertise.<br />
+        <em>AI-driven</em><br />
+        results.
+      </h1>
+      <p class="hero-sub">
+        GLOK Advisory brings 14+ years of C-suite behavioral health leadership combined with AI expertise to operators, nonprofits, and enterprises navigating complex growth and transformation.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Strategy Call</a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-number">14+</div>
+        <div class="stat-label">Years C-Suite Behavioral Health Leadership</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-number">AI&nbsp;Analytics</div>
+        <div class="stat-label">360° visual dashboards + LLM chat — complete operational transparency with the ability to query your data in plain English</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-number">Deep&nbsp;Intel</div>
+        <div class="stat-label">Proprietary research systems that investigate compliance, risk, and entity structures — and help you build them right from the start</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Enterprise Growth Architecture <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">AI-Driven Operational Optimization <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Revenue Strategy & Market Capture <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Policy Strategy & Institutional Positioning <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Board Governance & Nonprofit Strategy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Executive Performance & Organizational Design <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Enterprise Growth Architecture <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">AI-Driven Operational Optimization <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Revenue Strategy & Market Capture <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Policy Strategy & Institutional Positioning <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Board Governance & Nonprofit Strategy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Executive Performance & Organizational Design <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-up">
+  <div class="section-inner">
+    <div class="section-label">About GLOK Advisory</div>
+    <h2 class="section-title">Where operator experience<br />meets modern strategy.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>GLOK Advisory was founded by Tyler Glock, a former behavioral health CEO and COO with over 14 years running licensed treatment facilities — through multi-state expansions, PE acquisitions, and full-scale technology transformations.</p>
+        <p>Most consultants advise from the outside. Tyler has sat in the chair — managing census pressures, navigating payer negotiations, leading clinical teams, and scaling operations from the inside. That experience is the foundation of every engagement.</p>
+        <p>Today, GLOK Advisory brings that operational depth together with AI-driven analytics and modern strategic frameworks to help operators, nonprofits, and investors move faster and with greater confidence.</p>
+        <div style="margin-top: 32px;">
+          <a href="#contact" class="btn-primary" style="display:inline-block;">Work With Tyler</a>
+        </div>
+      </div>
+      <div class="about-credentials">
+        <div class="credential-item">
+          <div class="cred-number">14+</div>
+          <div class="cred-text">
+            <strong>Years C-Suite Leadership</strong>
+            <span>CEO & COO roles across licensed behavioral health treatment facilities</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-number">Multi</div>
+          <div class="cred-text">
+            <strong>State Expansion Experience</strong>
+            <span>Navigated licensing, compliance, and operational buildout across multiple states</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-number">PE</div>
+          <div class="cred-text">
+            <strong>Acquisition Navigation</strong>
+            <span>Guided behavioral health organizations through investment acquisition processes</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-number">AI</div>
+          <div class="cred-text">
+            <strong>Technology Implementation</strong>
+            <span>Salesforce Health Cloud, AI analytics, and operational automation deployments</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-number">Board</div>
+          <div class="cred-text">
+            <strong>Recovery Community HUB of Palm Beach County</strong>
+            <span>Secretary, Board of Directors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header fade-up">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Six integrated service lines.</h2>
+      </div>
+      <p class="section-sub">Each engagement is built on operational reality — not theoretical frameworks. GLOK Advisory delivers strategy you can actually execute.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-number">01</div>
+        <span class="service-icon">📈</span>
+        <div class="service-title">Enterprise Growth Architecture</div>
+        <p class="service-desc">Strategic frameworks for scaling behavioral health operations — multi-site expansion, market entry, licensing strategy, and organizational buildout designed for sustainable growth.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-number">02</div>
+        <span class="service-icon">🤖</span>
+        <div class="service-title">AI-Driven Operational Optimization</div>
+        <p class="service-desc">Proprietary AI analytics dashboards and automation tools that surface actionable intelligence from your census, admissions pipeline, marketing spend, and payer mix — in plain English.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-number">03</div>
+        <span class="service-icon">🏛</span>
+        <div class="service-title">Policy Strategy & Institutional Positioning</div>
+        <p class="service-desc">Navigate regulatory environments, build relationships with payers and state agencies, and position your organization for long-term institutional influence and policy alignment.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-number">04</div>
+        <span class="service-icon">💰</span>
+        <div class="service-title">Revenue Strategy & Market Capture</div>
+        <p class="service-desc">Payor contract optimization, census maximization, referral network development, and marketing attribution strategies that drive measurable revenue performance.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-number">05</div>
+        <span class="service-icon">🎯</span>
+        <div class="service-title">Board Governance & Nonprofit Strategy</div>
+        <p class="service-desc">Governance structure design, board development, mission alignment, and strategic planning for nonprofits navigating growth, funding complexity, and organizational transitions.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-number">06</div>
+        <span class="service-icon">⚡</span>
+        <div class="service-title">Executive Performance & Organizational Design</div>
+        <p class="service-desc">Leadership team structuring, executive coaching, performance frameworks, and organizational design that aligns people, process, and culture with strategic objectives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEHAVIORAL HEALTH -->
+<section id="behavioral-health">
+  <div class="section-inner">
+    <div class="vertical-grid">
+      <div class="vertical-left fade-up">
+        <div class="section-label">Behavioral Health</div>
+        <h2 class="section-title">Built from the inside<br />of the industry.</h2>
+        <p class="section-sub">GLOK Advisory was founded by an operator who spent 14+ years running licensed behavioral health facilities — through census pressure, payor battles, multi-state expansion, and PE acquisition. This isn't consulting from the outside. It's experience from the chair you sit in.</p>
+        <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:32px;">Talk to Tyler</a>
+      </div>
+      <div class="vertical-right fade-up">
+        <div class="vertical-card">
+          <div class="vertical-card-label">SUD & Mental Health Operators</div>
+          <ul class="audience-list dark">
+            <li>Census growth & occupancy optimization</li>
+            <li>Payor mix strategy & contract negotiation</li>
+            <li>Multi-state licensing & expansion</li>
+            <li>AI analytics dashboards with live operational data</li>
+            <li>Salesforce Health Cloud & technology implementation</li>
+            <li>Admissions pipeline & marketing attribution</li>
+          </ul>
+        </div>
+        <div class="vertical-card" style="margin-top:2px;">
+          <div class="vertical-card-label">Compliance & Risk Intelligence</div>
+          <ul class="audience-list dark">
+            <li>Entity structure review & regulatory alignment</li>
+            <li>Deep-dive investigations into operational and compliance risk</li>
+            <li>Pre-expansion compliance architecture — built right from the start</li>
+            <li>Executive reporting on findings with actionable recommendations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLIC SECTOR & NONPROFITS -->
+<section id="public-sector" style="background: var(--deep-slate);">
+  <div class="section-inner">
+    <div class="vertical-grid">
+      <div class="vertical-left fade-up">
+        <div class="section-label" style="color:var(--copper-light);">Public Sector & Nonprofits</div>
+        <h2 class="section-title" style="color:var(--white);">Mission-driven strategy<br />with operational teeth.</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.55);">Nonprofits and government-adjacent organizations don't lack mission — they often lack the operational infrastructure to sustain it. GLOK Advisory brings enterprise-level strategy to organizations doing work that matters.</p>
+        <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:32px;">Start a Conversation</a>
+      </div>
+      <div class="vertical-right fade-up">
+        <div class="vertical-card dark-card">
+          <div class="vertical-card-label" style="color:var(--copper-light);">Recovery & Community Organizations</div>
+          <ul class="audience-list">
+            <li>Board governance structure & development</li>
+            <li>Strategic planning & mission alignment</li>
+            <li>Funding diversification strategy</li>
+            <li>Operational efficiency & infrastructure building</li>
+            <li>Deep-dive investigations & executive reporting on internal operations, relationships, and risk</li>
+          </ul>
+        </div>
+        <div class="vertical-card dark-card" style="margin-top:2px;">
+          <div class="vertical-card-label" style="color:var(--copper-light);">Government & Institutional Partners</div>
+          <ul class="audience-list">
+            <li>Policy strategy & institutional positioning</li>
+            <li>Program design & operational oversight</li>
+            <li>Stakeholder alignment & community engagement</li>
+            <li>Data transparency & AI-powered reporting tools</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPITAL & GROWTH -->
+<section id="capital-growth" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="vertical-grid">
+      <div class="vertical-left fade-up">
+        <div class="section-label">Capital & Growth</div>
+        <h2 class="section-title">Operational intelligence<br />for smarter decisions.</h2>
+        <p class="section-sub">Investors and growth-stage organizations need an advisor who can look inside a behavioral health business and tell them the truth — what's working, what's broken, what it will take to scale, and what the risks actually are.</p>
+        <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:32px;">Request a Briefing</a>
+      </div>
+      <div class="vertical-right fade-up">
+        <div class="vertical-card">
+          <div class="vertical-card-label">Investors & Capital Partners</div>
+          <ul class="audience-list dark">
+            <li>Operational due diligence — beyond the financials</li>
+            <li>Management team assessment & gap analysis</li>
+            <li>Post-acquisition integration planning</li>
+            <li>Value creation roadmapping</li>
+            <li>AI-powered market landscape analysis</li>
+          </ul>
+        </div>
+        <div class="vertical-card" style="margin-top:2px;">
+          <div class="vertical-card-label">Growth-Stage Operators</div>
+          <ul class="audience-list dark">
+            <li>Enterprise growth architecture & scaling strategy</li>
+            <li>Revenue strategy & market capture planning</li>
+            <li>Organizational design for rapid growth</li>
+            <li>Technology stack & AI implementation</li>
+            <li>Exit preparation & positioning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ANALYTICS -->
+<section id="ai-analytics">
+  <div class="section-inner">
+    <div class="ai-grid">
+      <div class="fade-up">
+        <div class="section-label">AI-Powered Product</div>
+        <h2 class="section-title">Your data analyst.<br />On call 24/7.</h2>
+        <p class="section-sub" style="margin-bottom: 32px;">GLOK Advisory's AI Analytics Dashboard connects your business data — CRMs, EHR systems, marketing platforms, call tracking, billing, and more — into a single conversational interface. Whatever systems your organization runs on, we can pull them in. Leadership gets complete operational visibility and the ability to ask real questions and get real answers, instantly.</p>
+        <div class="ai-features">
+          <div class="ai-feature">
+            <div class="ai-feature-icon">📊</div>
+            <div class="ai-feature-text">
+              <strong>Live KPI Dashboard</strong>
+              <span>Census, admissions, cost per admission, ROAS, and payer mix — all in one view.</span>
+            </div>
+          </div>
+          <div class="ai-feature">
+            <div class="ai-feature-icon">💬</div>
+            <div class="ai-feature-text">
+              <strong>Plain-English AI Queries</strong>
+              <span>Ask "What's driving our cost per admission this month?" and get a strategic answer in seconds.</span>
+            </div>
+          </div>
+          <div class="ai-feature">
+            <div class="ai-feature-icon">🔗</div>
+            <div class="ai-feature-text">
+              <strong>Connects to Your Existing Systems</strong>
+              <span>CRMs, EHR platforms, marketing tools, call tracking, billing systems, and more — if your data lives somewhere, we can bring it in.</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 36px;">
+          <a href="#contact" class="btn-primary" style="display:inline-block;">Request a Demo</a>
+        </div>
+      </div>
+      <div class="ai-visual fade-up">
+        <div class="ai-visual-header">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span style="font-size:11px; color: rgba(255,255,255,0.3); margin-left:8px; letter-spacing:0.1em;">GLOK Analytics Dashboard</span>
+        </div>
+        <div class="ai-chat-bubble user">
+          <div class="label">You</div>
+          What's driving the increase in cost per admission this month compared to last?
+        </div>
+        <div class="ai-chat-bubble">
+          <div class="label">GLOK AI</div>
+          Cost per admission is up 18% vs. last month, driven primarily by a 34% increase in Google Ads spend on your "detox" campaigns with flat conversion volume. Your CTM data shows call volume held steady but VOB-to-admit conversion dropped from 42% to 31% — worth reviewing your admissions team's handling of detox inquiries.
+        </div>
+        <div class="ai-chat-bubble user">
+          <div class="label">You</div>
+          Which referral sources are performing best on 30-day LOS?
+        </div>
+        <div class="ai-chat-bubble">
+          <div class="label">GLOK AI</div>
+          Physician referrals have the highest 30-day retention at 78%, followed by alumni referrals at 71%. Your digital marketing-sourced admits are averaging 19 days LOS — significantly below clinical thresholds. This may indicate a case mix issue worth reviewing with your BD team.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label fade-up">Get In Touch</div>
+    <h2 class="section-title fade-up">Let's talk about<br />what's possible.</h2>
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <p style="font-size:17px; line-height:1.75; color:var(--steel-blue); font-weight:300; margin-bottom: 8px;">Whether you're scaling operations, evaluating an investment, or navigating a transition — GLOK Advisory is ready to help you move forward with clarity and confidence.</p>
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <a href="mailto:Tyler@glokadvisory.com" class="contact-item-value">Tyler@glokadvisory.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <a href="tel:2012643767" class="contact-item-value">(201) 264-3767</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Location</span>
+          <span class="contact-item-value" style="font-size:15px;">Stuart, FL — Serving clients nationally</span>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Tyler" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Glock" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Organization Type</label>
+          <select>
+            <option value="">Select one...</option>
+            <option>Behavioral Health Operator</option>
+            <option>Nonprofit / Recovery Organization</option>
+            <option>Investor / Capital Partner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me a bit about what you're working on..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; padding:16px; font-size:13px;">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" role="img" aria-label="GLOK Advisory">
+      <text x="0" y="34"
+        font-family="'DM Sans', sans-serif"
+        font-weight="700"
+        font-size="38"
+        fill="#FFFFFF"
+        letter-spacing="-1">GLOK</text>
+      <text x="4" y="44"
+        font-family="'DM Sans', sans-serif"
+        font-weight="500"
+        font-size="10"
+        fill="#B8860B"
+        letter-spacing="5">ADVISORY</text>
+    </svg>
+  </div>
+  <span class="footer-text">© 2026 GLOK Advisory LLC · Stuart, FL · All rights reserved</span>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
